@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noche de invierno</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #000000;
+    animation: nocheHelada 30s forwards;
+}
+
+/* TRANSFORMACIÓN DEL CIELO */
+@keyframes nocheHelada {
+    0%   { background: #000000; }
+    35%  { background: #01111f; }
+    70%  { background: #021526; }
+    100% { background: #00101b; }
+}
+
+/* RETRATO ASCII DE FONDO */
+#retrato {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+#retrato pre {
+    font-family: monospace;
+    font-size: 6px;
+    line-height: 6px;
+    letter-spacing: 0;
+    color: #7ec8ff;
+    opacity: 0.18;
+    text-shadow:
+        0 0 6px #2a7fff,
+        0 0 18px #0a3a6b;
+    white-space: pre;
+    animation: respirarRetrato 8s ease-in-out infinite alternate;
+}
+
+@keyframes respirarRetrato {
+    0%   { opacity: 0.12; filter: blur(0.4px); }
+    100% { opacity: 0.24; filter: blur(0px); }
+}
+
+/* COPOS DE NIEVE */
+.copo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: #e8f7ff;
+    line-height: 1;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #9edfff,
+        0 0 20px #65bfff;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* VUELO DEL GRINCH */
+.vuelo-grinch {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    pointer-events: none;
+    animation: vueloGrinch 20s linear 1 forwards;
+}
+
+.vuelo-grinch canvas {
+    display: block;
+    width: 280px;
+    height: auto;
+}
+
+/* TRAYECTORIA DIAGONAL CON OSCILACIONES */
+@keyframes vueloGrinch {
+    0% { transform: translate(-320px, 42vh) rotate(5deg); }
+    5% { transform: translate(-220px, 38vh) rotate(2deg); }
+    10% { transform: translate(-100px, 34vh) rotate(-2deg); }
+    15% { transform: translate(5vw, 32vh) rotate(-3deg); }
+    20% { transform: translate(15vw, 36vh) rotate(4deg); }
+    30% { transform: translate(30vw, 20vh) rotate(-6deg); }
+    40% { transform: translate(42vw, 25vh) rotate(3deg); }
+    50% { transform: translate(55vw, 12vh) rotate(-4deg); }
+    60% { transform: translate(68vw, 17vh) rotate(6deg); }
+    70% { transform: translate(78vw, 5vh) rotate(-5deg); }
+    80% { transform: translate(90vw, 10vh) rotate(4deg); }
+    90% { transform: translate(105vw, -5vh) rotate(-3deg); }
+    100% { transform: translate(calc(100vw + 320px), -20vh) rotate(5deg); }
+}
+
+/* REGALO NAVIDEÑO */
+.regalo {
+    position: absolute;
+    top: 100px;
+    left: 180px;
+    z-index: 10;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.regalo.cayendo {
+    animation: caerRegalo 2.5s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+.caja {
+    position: relative;
+    width: 65px;
+    height: 55px;
+    background: #c62828;
+    border: 2px solid #f5c542;
+    box-shadow: 0 0 15px #c6282866;
+}
+
+.tapa {
+    position: absolute;
+    width: 75px;
+    height: 13px;
+    background: #e53935;
+    border: 2px solid #f5c542;
+    left: -7px;
+    top: -13px;
+}
+
+.cinta-vertical {
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    background: #f5c542;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cinta-horizontal {
+    position: absolute;
+    width: 100%;
+    height: 9px;
+    background: #f5c542;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@keyframes caerRegalo {
+    0% { transform: translateY(0) rotate(-8deg); }
+    100% { transform: translateY(var(--caida)) rotate(0deg); }
+}
+
+/* TARJETA SORPRESA */
+.fondo-tarjeta {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 30px 15px;
+    background: rgba(0, 10, 25, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.tarjeta {
+    position: relative;
+    overflow: visible;
+    width: 520px;
+    max-width: 94vw;
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 15px 50px #0008;
+    animation: aparecerTarjeta 0.7s ease;
+    flex-shrink: 0;
+}
+
+/* GUIRNALDA NAVIDEÑA */
+.luces-navidad {
+    position: absolute;
+    inset: -15px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* CABLE VERDE CURVO */
+.cable-navidad {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 1;
+}
+
+.cable-navidad path {
+    fill: none;
+    stroke: #176b38;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px #176b3866);
+}
+
+/* FOQUITOS */
+.foco {
+    position: absolute;
+    width: 9px;
+    height: 13px;
+    border-radius: 50%;
+    z-index: 2;
+    animation: brillar 1s infinite alternate;
+}
+
+/* COLORES */
+.foco:nth-child(2n+2) {
+    background: #333dff;
+    box-shadow: 0 0 8px #33cfff, 0 0 18px #338bff;
+}
+
+.foco:nth-child(2n+3) {
+    background: #39e66b;
+    box-shadow: 0 0 8px #39e66b, 0 0 18px #39e66b;
+}
+
+.foco:nth-child(2n+4) {
+    background: #e01616;
+    box-shadow: 0 0 8px #b71a1a, 0 0 18px #ca0b0b;
+}
+
+.foco:nth-child(2n+5) {
+    background: #ffe66d;
+    box-shadow: 0 0 8px #ffe66d, 0 0 18px #ffe66d;
+}
+
+/* PARPADEO */
+@keyframes brillar {
+    0% {
+        opacity: 0.15;
+        transform: scale(0.7);
+        filter: brightness(0.6);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.25);
+        filter: brightness(1.8);
+    }
+}
+
+/* RITMOS DIFERENTES */
+.foco:nth-child(2n) { animation-delay: 0.3s; }
+.foco:nth-child(3n) { animation-delay: 0.7s; }
+.foco:nth-child(4n) { animation-delay: 1.1s; }
+
+/* MENSAJE */
+.contenido-tarjeta {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    padding: 12px 10px;
+    text-align: center;
+    color: #263b4d;
+}
+
+.contenido-tarjeta h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    color: #ff0000;
+}
+
+.contenido-tarjeta p {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #002d4b;
+}
+
+/* INTRODUCCIÓN */
+.introduccion {
+    font-size: 13px !important;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    padding: 0 8px;
+}
+
+/* DISTRIBUCIÓN DE VALES */
+.vales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* DISEÑO DE CADA VALE */
+.vale {
+    position: relative;
+    padding: 12px 8px;
+    border: 1px dashed #9aabb8;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #ffffff, #f2f7fa);
+    min-width: 0;
+}
+
+/* NÚMERO DEL VALE */
+.vale span {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    color: #b38a32;
+    margin-bottom: 5px;
+}
+
+/* TÍTULO DE CADA VALE */
+.vale h3 {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #263b4d;
+    margin-bottom: 5px;
+}
+
+/* DESCRIPCIÓN DE CADA VALE */
+.vale p {
+    font-family: Georgia, serif;
+    font-size: 11px !important;
+    line-height: 1.4;
+    color: #526779;
+}
+
+/* VIGENCIA */
+.vigencia {
+    font-size: 11px !important;
+    margin-top: 15px;
+    color: #71808c !important;
+}
+
+/* APARICIÓN DE LA TARJETA */
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* AJUSTE PARA CELULARES */
+@media (max-width: 480px) {
+    .tarjeta {
+        width: 94vw;
+        padding: 12px;
+    }
+
+    .contenido-tarjeta {
+        padding: 10px 5px;
+    }
+
+    .vales {
+        gap: 7px;
+    }
+
+    .vale {
+        padding: 10px 5px;
+    }
+
+    .vale h3 {
+        font-size: 10px;
+    }
+
+    .vale p {
+        font-size: 10px !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TARJETA SORPRESA -->
+<div class="fondo-tarjeta" id="fondoTarjeta">
+    <div class="tarjeta">
+
+        <!-- GUIRNALDA DE LUCES -->
+        <div class="luces-navidad">
+
+            <!-- CABLE ONDULADO -->
+            <svg class="cable-navidad" viewBox="0 0 370 270" preserveAspectRatio="none">
+                <path d="
+                    M 10,12
+                    C 30,5 45,19 70,12
+                    S 110,5 135,13
+                    S 175,20 195,11
+                    S 235,5 260,13
+                    S 300,19 325,11
+                    S 350,6 360,13
+
+                    C 366,35 354,48 360,68
+                    S 367,105 359,125
+                    S 353,160 360,180
+                    S 367,215 359,235
+                    S 350,255 360,258
+
+                    C 335,265 315,251 290,258
+                    S 250,265 225,257
+                    S 185,251 160,259
+                    S 120,266 95,257
+                    S 55,251 35,259
+                    S 15,263 10,255
+
+                    C 3,230 16,210 10,190
+                    S 4,150 11,130
+                    S 17,95 10,75
+                    S 4,40 10,12
+                "/>
+            </svg>
+
+            <!-- ARRIBA -->
+            <span class="foco" style="top:0; left:5%"></span>
+            <span class="foco" style="top:0; left:25%"></span>
+            <span class="foco" style="top:0; left:50%"></span>
+            <span class="foco" style="top:0; left:75%"></span>
+            <span class="foco" style="top:0; left:95%"></span>
+
+            <!-- DERECHA -->
+            <span class="foco" style="top:25%; right:0"></span>
+            <span class="foco" style="top:50%; right:0"></span>
+            <span class="foco" style="top:75%; right:0"></span>
+
+            <!-- ABAJO -->
+            <span class="foco" style="bottom:0; left:5%"></span>
+            <span class="foco" style="bottom:0; left:25%"></span>
+            <span class="foco" style="bottom:0; left:50%"></span>
+            <span class="foco" style="bottom:0; left:75%"></span>
+            <span class="foco" style="bottom:0; left:95%"></span>
+
+            <!-- IZQUIERDA -->
+            <span class="foco" style="top:25%; left:0"></span>
+            <span class="foco" style="top:50%; left:0"></span>
+            <span class="foco" style="top:75%; left:0"></span>
+
+        </div>
+
+        <div class="contenido-tarjeta">
+
+            <div class="contenido-vales">
+
+                <p class="introduccion">
+                  En esta fecha tan especial, mis mejores deseos para ti y tu familia. Espero que la pases súper bien compartiendo, disfrutando y creando bonitos momentos con tus seres queridos.
+                  ¡Aquí te dejo un pequeño obsequio! 
+                </p>
+
+                <div class="vales">
+
+                    <div class="vale">
+                        <span>01</span>
+                        <h3>VALE POR UNA SALIDA</h3>
+                        <p>Tú eliges el día.</p>
+                    </div>
+
+                    <div class="vale">
+                        <span>02</span>
+                        <h3>VALE POR UN CONSEJO</h3>
+                        <p>Cuando tengas muchas dudas.</p>
+                    </div>
+
+                    <div class="vale">
+                        <span>03</span>
+                        <h3>VALE POR UNA PREGUNTA</h3>
+                        <p>Cualquier pregunta es válida.</p>
+                    </div>
+
+                    <div class="vale">
+                        <span>04</span>
+                        <h3>VALE POR HELADO</h3>
+                        <p>Canjeable cuando quieras.</p>
+                    </div>
+
+                    <div class="vale">
+                        <span>05</span>
+                        <h3>VALE POR UN CAFÉ O BEBIDA</h3>
+                        <p>De tu elección.</p>
+                    </div>
+
+                    <div class="vale">
+                        <span>06</span>
+                        <h3>VALE POR DECIR QUE SÍ A TODO</h3>
+                        <p>Durante un minuto. JAJAJA.</p>
+                    </div>
+
+                </div>
+
+                <p class="vigencia">
+                    Válidos hasta el 25 de diciembre de 2027.
+                </p>
+
+            </div>
+
+            <h2>¡FELIZ NAVIDAD!</h2>
+            
+
+        </div>
+    </div>
+</div>
+
+<!-- LUNA ASCII DE FONDO -->
+<div id="retrato">
+    <pre>
+..                                                                                                           
+                                                                                       ..-++++++++++++++++++########+-.                                                                                            
+                                                                                .++++++++++++---++++++++++####++++###+++##+##+-                                                                                    
+                                                                           .+++++++++++++++++++++++++++++++++++++#########++########-                                                                              
+                                                                      .++++++++++++++++++++++++++#+++++++++++++++-++++###++###++#########.                                                                         
+                                                                  -+----++-+++++++++++++++#########+++++++++++++++++++++++++++++#++++#######-                                                                      
+                                                              .++------+++++++++++++++###############+++++++++++#++++++++++#++++++++++++########+                                                                  
+                                                           .-+--------+++++++++++++############++####+++#+###+#+#+++++++++++++++++++#+-+++#########-                                                               
+                                                         +-----------+++++++++####+######+###+++++####++++++++++#++++++++#+++++++++++++++++++#########+                                                            
+                                                      ------------+++++++++++++#####++++++++++++##+++#++++++++######++++++++++++++++++++++++++++++++++###.                                                         
+                                                   .---------+++++++++++####+######+++++++++++++#####+#++####+############++++++++--+++++++++##+#+########++-                                                      
+                                                 ----------+++++##############+++++++++++++++++++++###################+#+++++++++--+++--+++++###+######+####+#.                                                    
+                                              .---------++++++#######+++##+++#####+++++++-+-+++++#####################+++++++++++++++++-++++++++++##############.                                                  
+                                             #--+---+++++########++++++++++++++++++++++++++++++++++++############++++++++++++++++++++++++++##++#+################+-                                                
+                                           -------+-++###+###+++++++++++--++++++++++++++++++++++++++++#+##########++++++++++++++++++++++##++++++++##################.                                              
+                                         .-----+++++#######+++++++++++++++++++-++++++++++-++++++########################++++-++--+++++++###+++++++###################+                                             
+                                       .+----+++++########+++####+++++++#++++++++++++++++-++###############################++++++++++++++++++++++++#+#################++                                           
+                                      +---++++++##++#++++--++++############+-++++++++++-++++#################################+++++#####+-++++++--+--+++##############+#+#+                                         
+                                    .----++++++++++++#+++#########################+++++++++##################################+#++++#####+####+++--..-+++#############+####+                                        
+                                   -----+++++++++++++++####+#+#############+####+##+++++++++####################################++##########++++++++--+-+###########+#+#####.                                      
+                                  -----+++###+++++++++#####################+++############++##################################+#++##############++++++-----++######++#########                                     
+                                .----+++###+++++++++#############################+########+######################################+###############+++#++#++++++++##++++########-                                    
+                               .----+++##++-+++++++#############################++++#####################################################################+-++++++++#++#++#####+##                                  
+                              ----+++++++++++++++++################################++++#######################################################################+++++++#+##+#######                                  
+                             .---++##++++++-++####################################++++++##+#+#########################################################+############++++++#########..                               
+                            +---+++##+++++++#####################################++#++++++++##+##############################################################+######################-                              
+                           +++++#####+++--+###############################################+++########################################################################################.                             
+                          -++++#####+-+++-################################################+++++##################++###############################################################+###+                            
+                         .+#+++###+++++++++#################################++#+#+#++####++++#+################++++##############################################################+#+###-                           
+                        .-+++++##+++++++++++##################################++++++#++++++++++#########################################################################################                           
+                       .-+++###+#+++++++++##################################+++#++#+++++++++++#####################+####################################################################                           
+                       -++########+++++#+############################################+++++++############++++######+++######################################++###########################+                          
+                      -+##########+++++++#############################################+++++++######################+##############################+++#+++#+++####################+++#####+                         
+                     .-###########+++#+###############################################++++#########################++#+###########################--++++++########################--+#+####.                       
+                     .############++##+++############################################+++++#######################+++++++##########################++++##+++#+#++#################++++##+###-                       
+                    .+#############+++#+###########################################+++############################+++++++###+#####################+++#++++#+#######################+##+#####                       
+                    -##############################################################++#############################++++++++###-######################+++++++++++++###########################.                      
+                   .+############################################################+#####+#######################+++++++++#++#+##+########+#+#########+++++++++++++##+################+########                      
+                   -+#############################################################################+###########++++++-++++++++++++#+++++++++++########+++++++++++-++++########################-                     
+                  .-+#######################################################+#+#################+#+++++++++++++++++----+++++++++++++++++++-+##########++++++++++++++++#+##+#++###############-                     
+                  -##################################+#################++##+++################+####++++#+++++++++++-----+++++++++++++-+++++#############+++####+++++++#+++++#++###############.                    
+                  -#+##############++#################################+##+#++++################++++##+##+++++++++++++-++++++++++++++--+-++++++#####################++++++##+##################-                    
+                 .-###########+##++####+#############+############+#++#++++++#+++##############+++++#+++++++++++++++++++++++++++++++----++++++##++++###++++########+++++#+++########+++#######-                    
+                 .+##+#######+###+++##+####################+##+++++++++++++++#+############################+++++++++++++++++++++++++-----++++++++++++#+++###########+++###+#########+++########                    
+                 .###+###########+.+++#####################++++++++++++++++++++++++########################+++++++++-++++-++++++++++--+++----+++++--+++++############++++#+##+######+++++######                    
+                 -###############+++#+###################+++++#++++++++-++++++#############################++++++++++++++++++-++++++++++++--+++-++-++++++############+++##+####+#####+###+#####-                   
+                 -###############+- +++#################++++#++++++++----+++++############################+++++++++++++++++++++++++++++-+--+++----+-+-+++#######+##########+###++++#+#+#++#####+                   
+                 -##+############+-######+################++++--++++-----+################################+++++++++++++----++++++++++-.+++++++--.------+++###############+++#+++#++##++#+++####+                   
+                 -+++############+###########++##########+++++++++++++++#######################+++++++++++++++++++++++++---++++++++++--+++++++++--------++++##+##+##++####++#+++++++++++++#+###+                   
+                 ++#############+#############+#+##########+++++++++++#+++#####################++++++++++++++++++++++++++++++++++++++++++++++++++++-----++++++####+++++#+++++++++++-+++++#+#+###                   
+                 ++#############################+##########+###+#+++++#+#######################+##++-+++++++++++++++++++++++++++++++++++++++++++++++++++++-++++##++++++#++++++++++++++-++###+###                   
+                 -##+##############################++#############++++++++++##################++++++++++++++++++++++++++++++++++++++++++++++++-++++++++++++++++++++++++##+++++++++++++++++#+#++#                   
+                 .#+++#+#########################+#++++########++#+++++#++++++++#############+++-++++++++++++++++++++++++++++++++++-+-++++++++++++++++++-+--+++++++++++++++++++++++--++++++####+                   
+                 .+++##+#########################+++++++#####++++++##+++##++###++++########++++++++++++++++++#+#+++++++++++++++++++-++++++++++++++++++++++--++++++-++++++++++++++++.+++--+#+###                     
+                 .+++############################+++++++++############++###+###########+########+++++++++++++#++++++++++++++++++++--+++++++++++++++++++-+--++++++-+++++++#+++++++++-+++-+######                     
+                 .-#+###########################+++++++++##########################+#+#++###########+++++-++++++++++++++++++++++++++++++++++++++++++++++--+++++++++++++++++++++++++++++-+#+###+                     
+                  -+#############################++++++++####+#####################+++###############+#+++++++++++++++++++++++++++++++++-++++-+++++++++---++++++++++++++-++++++++++++++##+####                      
+                  --################################++#-+#######################+###++++#++##########+++++#++#++++++++++----++-+++++++++++-+++++++++++++++++++++++++++++++++++++++++++++######-                     
+                  .+-###################################++#######################+#####+++++#################+++++++++++++++++++++++++++++--++++++++---++++++++++++++++++++++++#+++++++++#####.                     
+                   --+################################################+#################++##+++############+#++++++++++++++++++++++++++++++-+++++++++-++++++++++++++++#++++++++#+++++########+                      
+                   .-+++###########################################+########################+++++#######+####++++++++++++++++++++++++-+---++++++++++++++++++-+++++++++++++++++++++++#########                       
+                    --+++##############################################++######################++############+++++++++++++++++++++++------++++++++++---+++++++++++++++++++++++++++++####+###-                       
+                    .-++++#+############################################++++################################+++++++++++++++++--+++++-++-+-+++++++++---++++++++++++++++++++++++++++#+########.                       
+                     ----++++###########################################++#+##################################++++-++--+++++---+++++++++++++++++++++++++++++++++++++++++++++++++++#++###+##.                        
+                     --+---++##############################################++###################################++++++++++++-------++--++++++++-+---+++++++++++++++++++++++++++++++#########                        
+                      ----++++++#####################################################+########################+#####+++++++--+-----------++++++++-+++++++++++++-+++++++++++++++++++###++##-.                        
+                       -----+--++#################################################++#++############################++++--+---------------++++-+--++++++++++-+++++++++++++++++-+++#+#+++##+                          
+                       .--+--+--++###################################################+++############################+++----------------+---+---+-+++-++++++++++++++++++++++--+++##+++####.                          
+                        .--+-+---+##################################################++#+############################++----+++----+-------+----+-+++++++++++++-++++++++++++++++++++++###+                            
+                         .-----+++++#+################################################++###+++###################+++++---------------+----++--++++++---++++++++++++++++++++++++########                             
+                          -+---++--+###+########################++-###########+#####+#++#######################++++++------...-----------+---+++++++++--+++++++++++++++++++++++#######+                              
+                           -++--+--+++++++########################++++####+######+#+##++####################+###+++-------..-.-------------+----++++++++++++++++++++++++++++++##+#+###-                              
+                            -+++#+--++-+++#######################+++-++#########+++++########++#################+-+-----------.------------+---+-+++++++++++++++++++++++++++++++##+##+                              
+                             -++++--###+--++#+########+######+#++++++#++++#######+++####+#######++########++++++++-+-----------------------------+++++++++++++++++++++-+++++++++++##+                               
+                              -++++++###--++++++######+#+##+++#++++++++++##########+#+#############++++#+++++++-+-+-----------------------------+++++++++-+++++++-+++++++#+#+#+++##                                 
+                               .-++++-+#++-+++++++#####+########++++++####################++########++----++--+++-----------------------------+--+++++++++++++++++++++++++++#++#+#                                  
+                                .-++-+++++++++++-+++++++++###++++++++#######################+####++++++++------------------------------++------------+++++++++++++++++++++++++###+                                  
+                                 .----+++++++++++--++++++++#++++++--++#################+++++####-++####+++++++----+------------------------------+++++++++++++++++++++++++++++#+                                    
+                                   ----+++++-+++++++++++++++++++++-+++###################++-###########++++++-+-+-------------------------------+-+++++++++++++++++++++++++++#-                                     
+                                    .---+++++++-+++++++++++++++++++++++#################+++++#####+++++++++++++++-------------------------++-----+++++++++++++++++++++++-++#.                                       
+                                      -++-++-++++#+-+++++++++++++++++---+############++##++++#########++++-++++--------------------------++-----+++++++++++++++++++++++-+#+.                                        
+                                       .-+---++++++++-----++++++++++++##++++###+#+#####+#++++++++++++++++++++++-++--+---------------++-----++++--++----+++++++++++++++#-+#.                                         
+                                         .--++++++++--------+-----+-+----+++++-+##++++++++++++++++++++#++++++++++--------------------------+--++-++++++-++++++++++++++++-                                           
+                                           .---+++++-------------++++---+-+---+++++++++++++++++++++++++++--+++++-++--++++--------------++--+-++++++-+++-++-++++++-+-++#                                             
+                                             .-------------..-----+--------+-----+++#+###+++++-+-+++++++++-+++++++++++++----+----------++---++++++++++++--++++++++++.                                               
+                                               .--++++-++----.----++-+++--------+++++######++++++---+++++++++++++-+++++++---+-+-----+------++++--++-++++--+++-+++#+.                                                
+                                                 .---+-+++-----------++++-+++++++++++++++++++++++++-+-+++++++-+++++++++----+++--------+-----+----+++++++---+-+-#+-                                                  
+                                                   .---+++--+++++++++++-++++++++++++++++++++++++++++++++++++-+++++++++++++-++++++----------------++++-------++-                                                     
+                                                      .--+--+++++++++++++++++++++++++++++++++++##+++++++++++++++++++++++++-++++++--+--------------+-------#-.                                                       
+                                                        .---+++++++--+++++++--++++++++++++++++++++++++++++++++++++++++++++--+++-++-+------------+-----+-+.                                                          
+                                                           .--++++++++++++++++++++++++###++++++++++###++++++++++-+++++++++++++--------+-------------++-.                                                           
+                                                              .----+++++++++++++++-++++##+++++++++++++++####++++++++--+++++++++++++-+++++++-------+-.                                                               
+                                                                 .------+++++++++++++-+++++++++++++++++++++++#++++---+-++--++--+++-++-+---+-+++-.                                                                  
+                                                                     .--+++++++-++++++++++++++++++-++++++++++----+----------------------+-+-.                                                                      
+                                                                         .-----+++-+++++++++++++++++++++++++-+------+-+------------+++-.                                                                           
+                                                                               .-+-++-+++-----++++++++++++++++--------------------+.                                                                               
+                                                                                      ..----++++++++++--------------------...                                                                                      
+                                                                                                   ..----------...
+
+    </pre>
+</div>
+
+<!-- GRINCH Y REGALO -->
+<div class="vuelo-grinch" id="vueloGrinch">
+    <canvas id="grinch"></canvas>
+
+    <div class="regalo" id="regalo">
+        <div class="caja">
+            <div class="tapa"></div>
+            <div class="cinta-vertical"></div>
+            <div class="cinta-horizontal"></div>
+            <div class="lazo-inferior"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* DIBUJO ORIGINAL DEL GRINCH */
+const dibujoComprimido = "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";
+
+/* RECONSTRUIR EL DIBUJO */
+async function dibujarGrinch() {
+    const datos = Uint8Array.from(
+        atob(dibujoComprimido),
+        caracter => caracter.charCodeAt(0)
+    );
+
+    const flujo = new Blob([datos])
+        .stream()
+        .pipeThrough(new DecompressionStream("deflate"));
+
+    const texto = await new Response(flujo).text();
+    const lineas = texto.split("\n");
+
+    const canvas = document.getElementById("grinch");
+    const ctx = canvas.getContext("2d");
+
+    const anchoCaracter = 6;
+    const altoLinea = 10;
+
+    canvas.width = 210 * anchoCaracter;
+    canvas.height = lineas.length * altoLinea;
+
+    ctx.font = "10px monospace";
+    ctx.textBaseline = "top";
+
+    const colores = {
+        "░": "rgba(182,255,104,0.45)",
+        "▒": "rgba(155,255,75,0.65)",
+        "▓": "rgba(135,245,55,0.85)",
+        "█": "rgba(120,240,45,1)"
+    };
+
+    lineas.forEach((linea, y) => {
+        for (let x = 0; x < linea.length; x++) {
+            const caracter = linea[x];
+            if (caracter === " ") continue;
+
+            ctx.fillStyle = colores[caracter];
+            ctx.fillText(caracter, x * anchoCaracter, y * altoLinea);
+        }
+    });
+}
+
+dibujarGrinch();
+
+/* ABRIR LA TARJETA */
+const regalo = document.getElementById("regalo");
+const fondoTarjeta = document.getElementById("fondoTarjeta");
+const vueloGrinch = document.getElementById("vueloGrinch");
+
+regalo.addEventListener("click", () => {
+    fondoTarjeta.style.display = "flex";
+});
+
+/* SOLTAR EL REGALO AL 35% DEL VUELO */
+vueloGrinch.addEventListener("animationstart", () => {
+    setTimeout(() => {
+        const posicion = regalo.getBoundingClientRect();
+
+        document.body.appendChild(regalo);
+
+        regalo.style.position = "fixed";
+        regalo.style.left = posicion.left + "px";
+        regalo.style.top = posicion.top + "px";
+
+        const distanciaCaida =
+            Math.max(0, window.innerHeight - posicion.bottom - 20);
+
+        regalo.style.setProperty("--caida", distanciaCaida + "px");
+        regalo.classList.add("cayendo");
+
+    }, 20000 * 0.35);
+});
+
+/* SISTEMA ORIGINAL DE NIEVE */
+const tiposNieve = [
+    {
+        cantidad: 1000,
+        tamanoMin: 2,
+        tamanoMax: 4,
+        velocidadMin: 25,
+        velocidadMax: 55,
+        viento: 25,
+        cambioMin: 1.5,
+        cambioMax: 3.5,
+        opacidadMin: 0.2,
+        opacidadMax: 0.5
+    },
+    {
+        cantidad: 200,
+        tamanoMin: 3,
+        tamanoMax: 6,
+        velocidadMin: 80,
+        velocidadMax: 100,
+        viento: 90,
+        cambioMin: 0.5,
+        cambioMax: 1.5,
+        opacidadMin: 0.4,
+        opacidadMax: 0.8
+    },
+    {
+        cantidad: 20,
+        tamanoMin: 5,
+        tamanoMax: 10,
+        velocidadMin: 150,
+        velocidadMax: 155,
+        viento: 400,
+        cambioMin: 0.15,
+        cambioMax: 0.65,
+        opacidadMin: 0.6,
+        opacidadMax: 1
+    }
+];
+
+/* CREACIÓN DE LOS COPOS */
+const copos = [];
+
+tiposNieve.forEach(tipo => {
+    for (let i = 0; i < tipo.cantidad; i++) {
+        const copo = document.createElement("div");
+
+        copo.className = "copo";
+        copo.innerHTML = "❄";
+
+        const tamano =
+            tipo.tamanoMin +
+            Math.random() * (tipo.tamanoMax - tipo.tamanoMin);
+
+        copo.style.fontSize = tamano + "px";
+
+        copo.style.opacity =
+            tipo.opacidadMin +
+            Math.random() * (tipo.opacidadMax - tipo.opacidadMin);
+
+        document.body.appendChild(copo);
+
+        copos.push({
+            elemento: copo,
+            tipo: tipo,
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            velocidadY:
+                tipo.velocidadMin +
+                Math.random() * (tipo.velocidadMax - tipo.velocidadMin),
+            velocidadX: 0,
+            direccionObjetivo:
+                (Math.random() * 2 - 1) * tipo.viento,
+            proximoCambio:
+                performance.now() +
+                Math.random() * tipo.cambioMax * 1000,
+            rotacion: Math.random() * 360,
+            giro: (Math.random() * 2 - 1) * 120
+        });
+    }
+});
+
+/* ANIMACIÓN DE LA NIEVE */
+let tiempoAnterior = 0;
+
+function animarNieve(tiempoActual) {
+    const delta = tiempoAnterior
+        ? Math.min((tiempoActual - tiempoAnterior) / 1000, 0.05)
+        : 0;
+
+    tiempoAnterior = tiempoActual;
+
+    copos.forEach(copo => {
+        const tipo = copo.tipo;
+
+        if (tiempoActual >= copo.proximoCambio) {
+            copo.direccionObjetivo =
+                (Math.random() * 2 - 1) * tipo.viento;
+
+            copo.proximoCambio =
+                tiempoActual +
+                (
+                    tipo.cambioMin +
+                    Math.random() * (tipo.cambioMax - tipo.cambioMin)
+                ) * 1000;
+        }
+
+        copo.velocidadX +=
+            (copo.direccionObjetivo - copo.velocidadX) * 3 * delta;
+
+        copo.x += copo.velocidadX * delta;
+        copo.y += copo.velocidadY * delta;
+        copo.rotacion += copo.giro * delta;
+
+        if (copo.y > window.innerHeight + 20) {
+            copo.y = -20;
+            copo.x = Math.random() * window.innerWidth;
+        }
+
+        if (copo.x > window.innerWidth + 20) {
+            copo.x = -20;
+        }
+
+        if (copo.x < -20) {
+            copo.x = window.innerWidth + 20;
+        }
+
+        copo.elemento.style.transform =
+            `translate3d(${copo.x}px, ${copo.y}px, 0) rotate(${copo.rotacion}deg)`;
+    });
+
+    requestAnimationFrame(animarNieve);
+}
+
+requestAnimationFrame(animarNieve);
+</script>
+
+</body>
+</html>
